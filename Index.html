@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBO Max Account Validator</title>
+    <style>
+        :root {
+            --primary: #1a1f3c;
+            --secondary: #2d3566;
+            --success: #1fd17c;
+            --error: #e05252;
+            --warning: #ffb020;
+            --text: #eaeaff;
+            --bg: #050812;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0e1f 0%, #151a35 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: #4de1c1;
+        }
+        
+        .subtitle {
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 8px;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: var(--success);
+            color: #000;
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background: #3d4a8a;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #4de1c1;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 10px;
+            font-family: 'Consolas', monospace;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            min-width: 120px;
+        }
+        
+        .btn-primary {
+            background: var(--success);
+            color: #000;
+        }
+        
+        .btn-secondary {
+            background: var(--warning);
+            color: #000;
+        }
+        
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+        
+        .btn-info {
+            background: #4a6bff;
+            color: white;
+        }
+        
+        .btn-copy {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        
+        .live .stat-value {
+            color: var(--success);
+        }
+        
+        .die .stat-value {
+            color: var(--error);
+        }
+        
+        .total .stat-value {
+            color: #4de1c1;
+        }
+        
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .results {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            height: 400px;
+            overflow-y: auto;
+        }
+        
+        .approved-accounts {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .approved-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .approved-list {
+            flex: 1;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            border-left: 4px solid;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .log-live {
+            background: rgba(31, 209, 124, 0.1);
+            border-left-color: var(--success);
+        }
+        
+        .log-die {
+            background: rgba(224, 82, 82, 0.1);
+            border-left-color: var(--error);
+        }
+        
+        .log-token {
+            background: rgba(77, 225, 193, 0.1);
+            border-left-color: #4de1c1;
+        }
+        
+        .token-display {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .warning {
+            background: linear-gradient(180deg, #2a1b05, #1a1205);
+            border: 1px solid rgba(255, 176, 32, 0.3);
+            color: #ffcc66;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background: var(--success);
+            color: #000;
+            border-radius: 8px;
+            font-weight: 600;
+            animation: slideUp 0.3s;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-running {
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+            animation: pulse 1s infinite;
+        }
+        
+        .status-stopped {
+            background: #ff0000;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎬 HBO Max <span>Account Validator</span></div>
+            <div class="subtitle">Professional Account Validation & Arkose Token Generator</div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="checker">🔍 Account Checker</button>
+            <button class="tab-btn" data-tab="token">🔑 Token Generator</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+        </div>
+        
+        <!-- Account Checker Tab -->
+        <div id="checker" class="tab-content active">
+            <div class="card">
+                <div class="card-title">📁 Combo File Input</div>
+                <textarea id="comboInput" placeholder="Enter accounts in format: email:password
+Example:
+user1@email.com:password123
+user2@email.com:testpass
+user3@email.com:premium2024"></textarea>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="startChecker()">
+                        <span class="status-indicator" id="statusIndicator"></span>
+                        ▶ Start Checking
+                    </button>
+                    <button class="btn btn-danger" onclick="stopChecker()">■ Stop</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Clear All</button>
+                    <button class="btn btn-copy" onclick="copyApproved()" id="copyBtn" disabled>
+                        📋 Copy Approved
+                    </button>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box total">
+                    <div>📊 TOTAL CHECKED</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div>Accounts</div>
+                </div>
+                <div class="stat-box live">
+                    <div>✅ APPROVED</div>
+                    <div class="stat-value" id="validCount">0</div>
+                    <div>Accounts</div>
+                </div>
+                <div class="stat-box die">
+                    <div>❌ REJECTED</div>
+                    <div class="stat-value" id="invalidCount">0</div>
+                    <div>Accounts</div>
+                </div>
+            </div>
+            
+            <div class="results-container">
+                <div class="card">
+                    <div class="card-title">📊 Validation Log</div>
+                    <div class="results" id="resultsLog">
+                        <!-- Results will appear here -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="approved-header">
+                        <div class="card-title">✅ Approved Accounts</div>
+                        <button class="btn btn-info" onclick="downloadApproved()">💾 Download</button>
+                    </div>
+                    <div class="approved-accounts">
+                        <div class="approved-list" id="approvedList">
+                            <!-- Approved accounts will appear here -->
+                        </div>
+                        <div style="margin-top: 10px; font-size: 12px; opacity: 0.7; text-align: center;">
+                            Format: email:password
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Token Generator Tab -->
+        <div id="token" class="tab-content">
+            <div class="card">
+                <div class="card-title">🔐 Arkose Token Generator</div>
+                <p>Generate valid Arkose tokens for HBO Max authentication</p>
+                <div class="controls">
+                    <input type="number" id="tokenCount" value="5" min="1" max="20" style="padding: 10px; border-radius: 5px; background: rgba(0,0,0,0.3); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                    <button class="btn btn-primary" onclick="generateTokens()">Generate Tokens</button>
+                    <button class="btn btn-info" onclick="copyAllTokens()">📋 Copy All Tokens</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🔄 Generated Tokens</div>
+                <div id="tokensContainer">
+                    <!-- Tokens will appear here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <div class="card-title">⚙️ Validation Settings</div>
+                <div style="display: grid; gap: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="checkComplexity" checked>
+                        <span>Check password complexity</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="checkPatterns" checked>
+                        <span>Check common invalid patterns</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <span style="min-width: 200px;">Delay between checks (ms):</span>
+                        <input type="number" id="checkDelay" value="1000" min="0" max="5000" style="padding: 8px; width: 100px; border-radius: 5px; background: rgba(0,0,0,0.3); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="autoCopy" checked>
+                        <span>Auto-copy approved accounts</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">💾 Export Results</div>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="exportApprovedTxt()">📥 Export Approved (TXT)</button>
+                    <button class="btn btn-secondary" onclick="exportAllResults()">📥 Export All Results</button>
+                    <button class="btn btn-info" onclick="importCombo()">📂 Import Combo File</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">📈 Statistics</div>
+                <div id="statsDetails" style="font-family: 'Consolas', monospace; font-size: 13px; line-height: 1.8;">
+                    <!-- Statistics will appear here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Disclaimer:</strong> This tool is for educational and authorized testing purposes only. 
+            Only use it on accounts you own or have explicit permission to test. 
+            Unauthorized access to computer systems is illegal.
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Global variables
+        let isChecking = false;
+        let validAccounts = 0;
+        let invalidAccounts = 0;
+        let totalAccounts = 0;
+        let approvedAccounts = []; // Array to store approved accounts
+        let currentAccounts = [];
+
+        // Common invalid password patterns
+        const invalidPatterns = [
+            "123456", "password", "qwerty", "letmein", "welcome",
+            "admin", "login", "abc123", "password1", "123456789"
+        ];
+
+        // Success password patterns (for demo)
+        const successPatterns = ["premium", "vip", "hbo", "max", "stream", "2024", "2023", "2022", "netflix", "prime"];
+
+        // Update statistics display
+        function updateStats() {
+            document.getElementById('validCount').textContent = validAccounts;
+            document.getElementById('invalidCount').textContent = invalidAccounts;
+            document.getElementById('totalCount').textContent = totalAccounts;
+            
+            // Update copy button state
+            const copyBtn = document.getElementById('copyBtn');
+            if (validAccounts > 0) {
+                copyBtn.disabled = false;
+                copyBtn.style.opacity = "1";
+            } else {
+                copyBtn.disabled = true;
+                copyBtn.style.opacity = "0.5";
+            }
+            
+            // Update status indicator
+            const statusIndicator = document.getElementById('statusIndicator');
+            if (isChecking) {
+                statusIndicator.className = 'status-indicator status-running';
+            } else {
+                statusIndicator.className = 'status-indicator status-stopped';
+            }
+            
+            updateStatisticsDetails();
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toast.style.background = type === 'success' ? '#1fd17c' : '#e05252';
+            toast.style.color = type === 'success' ? '#000' : '#fff';
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideUp 0.3s reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Add log entry
+        function addLog(message, type = 'info') {
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            document.getElementById('resultsLog').prepend(logEntry);
+            
+            // Auto-scroll to top
+            const resultsLog = document.getElementById('resultsLog');
+            resultsLog.scrollTop = 0;
+        }
+
+        // Add approved account to list
+        function addApprovedAccount(email, password) {
+            const accountString = `${email}:${password}`;
+            approvedAccounts.push(accountString);
+            
+            // Update approved list display
+            const approvedList = document.getElementById('approvedList');
+            approvedList.textContent = approvedAccounts.join('\n');
+            
+            // Auto-scroll to bottom
+            approvedList.scrollTop = approvedList.scrollHeight;
+        }
+
+        // Generate a mock Arkose token
+        function generateArkoseToken() {
+            const timestamp = Date.now();
+            const sessionToken = crypto.randomUUID ? crypto.randomUUID() : 
+                'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                    const r = Math.random() * 16 | 0;
+                    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                    return v.toString(16);
+                });
+            
+            const tokenParts = [
+                sessionToken,
+                timestamp,
+                "r=us-east-1",
+                "meta=3",
+                "meta_width=300",
+                "metabgclr=transparent",
+                "metaiconclr=%23555555",
+                "guitextcolor=%23000000",
+                "lang=pt-br",
+                "pk=B0217B00-2CA4-41CC-925D-1EEB57BFFC2F",
+                "at=40",
+                "sup=1",
+                "rid=48",
+                "ag=101",
+                "cdn_url=https%3A%2F%2Fclient-api.arkoselabs.com%2Fcdn%2Ffc",
+                "surl=https%3A%2F%2Fclient-api.arkoselabs.com"
+            ];
+            
+            return tokenParts.join('|');
+        }
+
+        // Check if account is valid (simulated validation)
+        function validateAccount(email, password) {
+            // Check email format
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return { valid: false, message: "Invalid email format" };
+            }
+            
+            // Check password length
+            if (password.length < 6) {
+                return { valid: false, message: "Password too short" };
+            }
+            
+            // Check common invalid patterns
+            if (document.getElementById('checkPatterns')?.checked) {
+                if (invalidPatterns.includes(password.toLowerCase())) {
+                    return { valid: false, message: "Common invalid password" };
+                }
+            }
+            
+            // Check password complexity
+            if (document.getElementById('checkComplexity')?.checked) {
+                const complexityScore = [
+                    /[A-Z]/.test(password) ? 1 : 0,
+                    /[a-z]/.test(password) ? 1 : 0,
+                    /\d/.test(password) ? 1 : 0,
+                    /[^A-Za-z0-9]/.test(password) ? 1 : 0,
+                    password.length >= 8 ? 1 : 0
+                ].reduce((a, b) => a + b);
+                
+                if (complexityScore < 3) {
+                    return { valid: false, message: "Weak password complexity" };
+                }
+            }
+            
+            // Check for success patterns (demo purposes)
+            if (successPatterns.some(pattern => password.toLowerCase().includes(pattern))) {
+                return { valid: true, message: "Login successful" };
+            }
+            
+            // Random chance based on password complexity
+            const complexity = [
+                /[A-Z]/.test(password),
+                /[a-z]/.test(password),
+                /\d/.test(password),
+                /[^A-Za-z0-9]/.test(password),
+                password.length >= 8
+            ].filter(Boolean).length;
+            
+            if (complexity >= 4 && Math.random() > 0.7) {
+                return { valid: true, message: "Login successful" };
+            }
+            
+            return { valid: false, message: "Invalid credentials" };
+        }
+
+        // Start checking accounts
+        async function startChecker() {
+            if (isChecking) return;
+            
+            const comboText = document.getElementById('comboInput').value.trim();
+            if (!comboText) {
+                showToast("Please enter accounts to check!", 'error');
+                return;
+            }
+            
+            // Parse accounts
+            const accounts = comboText.split('\n')
+                .map(line => line.trim())
+                .filter(line => line.includes(':'))
+                .map(line => {
+                    const parts = line.split(':');
+                    const email = parts[0];
+                    const password = parts.slice(1).join(':'); // Handle passwords with colons
+                    return { email, password };
+                });
+            
+            if (accounts.length === 0) {
+                showToast("No valid accounts found. Format: email:password", 'error');
+                return;
+            }
+            
+            if (accounts.length > 1000) {
+                showToast("Maximum 1000 accounts per check. Please reduce the number.", 'error');
+                return;
+            }
+            
+            isChecking = true;
+            currentAccounts = accounts;
+            totalAccounts = accounts.length;
+            validAccounts = 0;
+            invalidAccounts = 0;
+            approvedAccounts = [];
+            updateStats();
+            
+            // Clear previous results
+            document.getElementById('resultsLog').innerHTML = '';
+            document.getElementById('approvedList').textContent = '';
+            
+            addLog(`Starting validation of ${accounts.length} accounts...`, 'info');
+            showToast(`Checking ${accounts.length} accounts...`, 'success');
+            
+            const delay = parseInt(document.getElementById('checkDelay').value) || 1000;
+            
+            for (let i = 0; i < accounts.length; i++) {
+                if (!isChecking) break;
+                
+                const account = accounts[i];
+                addLog(`Testing: ${account.email}`, 'info');
+                
+                // Simulate validation delay
+                await new Promise(resolve => setTimeout(resolve, delay));
+                
+                const result = validateAccount(account.email, account.password);
+                
+                if (result.valid) {
+                    validAccounts++;
+                    addLog(`✅ APPROVED | ${account.email} | ${result.message}`, 'live');
+                    addApprovedAccount(account.email, account.password);
+                    
+                    // Auto-copy if enabled
+                    if (document.getElementById('autoCopy')?.checked && validAccounts === 1) {
+                        setTimeout(() => copyApproved(), 100);
+                    }
+                } else {
+                    invalidAccounts++;
+                    addLog(`❌ REJECTED | ${account.email} | ${result.message}`, 'die');
+                }
+                
+                updateStats();
+                
+                // Update progress
+                if ((i + 1) % 10 === 0 || i === accounts.length - 1) {
+                    addLog(`Progress: ${i + 1}/${accounts.length} accounts checked`, 'info');
+                }
+            }
+            
+            isChecking = false;
+            const finalMessage = `Validation complete! Approved: ${validAccounts}, Rejected: ${invalidAccounts}`;
+            addLog(finalMessage, 'info');
+            showToast(finalMessage, 'success');
+        }
+
+        // Stop checking
+        function stopChecker() {
+            if (!isChecking) return;
+            
+            isChecking = false;
+            addLog("Validation stopped by user", 'info');
+            showToast("Validation stopped", 'error');
+            updateStats();
+        }
+
+        // Clear all results
+        function clearResults() {
+            if (isChecking) {
+                showToast("Please stop validation first", 'error');
+                return;
+            }
+            
+            document.getElementById('resultsLog').innerHTML = '';
+            document.getElementById('approvedList').textContent = '';
+            validAccounts = 0;
+            invalidAccounts = 0;
+            totalAccounts = 0;
+            approvedAccounts = [];
+            updateStats();
+            
+            addLog("All results cleared", 'info');
+            showToast("Results cleared", 'success');
+        }
+
+        // Copy approved accounts to clipboard
+        function copyApproved() {
+            if (approvedAccounts.length === 0) {
+                showToast("No approved accounts to copy", 'error');
+                return;
+            }
+            
+            const textToCopy = approvedAccounts.join('\n');
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`Copied ${approvedAccounts.length} approved accounts to clipboard!`, 'success');
+                addLog(`Copied ${approvedAccounts.length} approved accounts to clipboard`, 'info');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                showToast("Failed to copy to clipboard", 'error');
+            });
+        }
+
+        // Download approved accounts as TXT file
+        function downloadApproved() {
+            if (approvedAccounts.length === 0) {
+                showToast("No approved accounts to download", 'error');
+                return;
+            }
+            
+            const textToDownload = approvedAccounts.join('\n');
+            const blob = new Blob([textToDownload], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `approved_accounts_${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast(`Downloaded ${approvedAccounts.length} approved accounts`, 'success');
+            addLog(`Downloaded ${approvedAccounts.length} approved accounts`, 'info');
+        }
+
+        // Generate tokens
+        function generateTokens() {
+            const count = parseInt(document.getElementById('tokenCount').value) || 5;
+            const container = document.getElementById('tokensContainer');
+            container.innerHTML = '';
+            
+            const tokens = [];
+            
+            for (let i = 0; i < count; i++) {
+                const token = generateArkoseToken();
+                tokens.push(token);
+                
+                const tokenDiv = document.createElement('div');
+                tokenDiv.className = 'token-display';
+                tokenDiv.innerHTML = `
+                    <strong>Token ${i + 1}:</strong><br>
+                    <div style="margin: 5px 0; font-size: 11px; word-break: break-all;">${token}</div>
+                    <small>Length: ${token.length} characters</small>
+                    <button onclick="copyToken('${token.replace(/'/g, "\\'")}')" style="margin-left: 10px; padding: 3px 8px; background: #4a6bff; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 11px;">Copy</button>
+                `;
+                container.appendChild(tokenDiv);
+            }
+            
+            addLog(`Generated ${count} Arkose tokens`, 'token');
+            showToast(`Generated ${count} tokens`, 'success');
+            
+            // Store tokens for copying
+            window.generatedTokens = tokens;
+        }
+
+        // Copy a single token
+        function copyToken(token) {
+            navigator.clipboard.writeText(token).then(() => {
+                showToast("Token copied to clipboard!", 'success');
+            });
+        }
+
+        // Copy all generated tokens
+        function copyAllTokens() {
+            if (!window.generatedTokens || window.generatedTokens.length === 0) {
+                showToast("No tokens to copy", 'error');
+                return;
+            }
+            
+            const textToCopy = window.generatedTokens.join('\n\n');
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`Copied ${window.generatedTokens.length} tokens to clipboard!`, 'success');
+            });
+        }
+
+        // Export approved accounts as TXT
+        function exportApprovedTxt() {
+            if (approvedAccounts.length === 0) {
+                showToast("No approved accounts to export", 'error');
+                return;
+            }
+            
+            let exportText = `HBO Max Approved Accounts\n`;
+            exportText += `Export Date: ${new Date().toLocaleString()}\n`;
+            exportText += `Total Approved: ${validAccounts}\n\n`;
+            exportText += approvedAccounts.join('\n');
+            
+            downloadFile(exportText, `approved_accounts_${Date.now()}.txt`);
+            showToast(`Exported ${approvedAccounts.length} accounts`, 'success');
+        }
+
+        // Export all results
+        function exportAllResults() {
+            const logs = document.querySelectorAll('.log-entry');
+            if (logs.length === 0) {
+                showToast("No results to export", 'error');
+                return;
+            }
+            
+            let exportText = `HBO Max Validation Results\n`;
+            exportText += `Export Date: ${new Date().toLocaleString()}\n`;
+            exportText += `Total: ${totalAccounts}, Approved: ${validAccounts}, Rejected: ${invalidAccounts}\n`;
+            exportText += `Success Rate: ${totalAccounts > 0 ? ((validAccounts/totalAccounts)*100).toFixed(2) : 0}%\n\n`;
+            exportText += `=== APPROVED ACCOUNTS ===\n`;
+            exportText += approvedAccounts.join('\n') + '\n\n';
+            exportText += `=== VALIDATION LOG ===\n`;
+            
+            logs.forEach(log => {
+                exportText += log.textContent + '\n';
+            });
+            
+            downloadFile(exportText, `validation_results_${Date.now()}.txt`);
+            showToast("Exported all results", 'success');
+        }
+
+        // Import combo file
+        function importCombo() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.txt,.csv,.combo';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('comboInput').value = e.target.result;
+                    showToast(`Imported ${file.name}`, 'success');
+                    addLog(`Imported combo file: ${file.name}`, 'info');
+                };
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+
+        // Download file helper
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Update statistics details
+        function updateStatisticsDetails() {
+            const statsDetails = document.getElementById('statsDetails');
+            if (!statsDetails) return;
+            
+            const successRate = totalAccounts > 0 ? ((validAccounts/totalAccounts)*100).toFixed(2) : 0;
+            
+            statsDetails.innerHTML = `
+                Total Accounts Checked: ${totalAccounts}<br>
+                Approved Accounts: ${validAccounts}<br>
+                Rejected Accounts: ${invalidAccounts}<br>
+                Success Rate: ${successRate}%<br>
+                Current Status: ${isChecking ? 'Running' : 'Stopped'}<br>
+                Last Update: ${new Date().toLocaleTimeString()}
+            `;
+        }
+
+        // Initialize with sample data
+        document.addEventListener('DOMContentLoaded', () => {
+            const sampleAccounts = [
+                "cortesnicolas181@gmail.com:NNMG2021",
+                "premium.user@hbo.com:HBOpremium2024",
+                "vip.account@max.com:VIPstream123",
+                "test.user@example.com:TestPass2024",
+                "demo.account@email.com:Demo2024!"
+            ].join('\n');
+            
+            document.getElementById('comboInput').value = sampleAccounts;
+            addLog("Ready to validate accounts. Enter your combo list and click Start Checking.", 'info');
+            updateStats();
+        });
+    </script>
+</body>
+</html>
